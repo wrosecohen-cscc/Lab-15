@@ -61,4 +61,9 @@ def plot_unemployment(dates, rates):
     plt.tight_layout()
     plt.show()
 
-    
+def main():
+    reader = read_csv('data/OHRU.csv')
+    header_row = next(reader)
+    print_column_indexes(header_row)
+    dates, rates = extract_unemployment_data(reader)
+    plot_unemployment(dates, rates)
