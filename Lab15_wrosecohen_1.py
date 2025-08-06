@@ -15,20 +15,20 @@ import csv
 from datetime import datetime
 import matplotlib.pyplot as plt
 
-#
+# Define file path.
 path = Path('data/OHRU.csv')
 
-#
+# Read and split file lines.
 lines = path.read_text(encoding='utf-8').splitlines()
 reader = csv.reader(lines)
 
-#
+# Analyze headers.
 header_row = next(reader)
 print("Column indexes:")
 for index, column_header in enumerate(header_row):
     print(index, column_header)
 
-#
+# Extract date and unemployment rate data
 dates, rates = [], []
 
 for row in reader:
@@ -41,12 +41,12 @@ for row in reader:
         dates.append(current_date)
         rates.append(rate)
 
-#
+# Plotting
 plt.style.use('seaborn-v0_8')
 fig, ax = plt.subplots()
 ax.plot(dates, rates, color='blue')
 
-#
+# Format plot. 
 ax.set_title("US Unemployment Rate Over Time", fontsize=20)
 ax.set_xlabel("Date", fontsize=14)
 ax.set_ylabel("Unemployment Rate (%)", fontsize=14)
