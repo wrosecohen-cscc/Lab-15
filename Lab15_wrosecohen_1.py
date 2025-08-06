@@ -15,12 +15,16 @@ import csv
 from datetime import datetime
 import matplotlib.pyplot as plt
 
-# Define file path.
-path = Path('data/OHRU.csv')
+def read_csv(filepath):
+    """Reads a CSV file and returns a CSV reader object."""
+    # Define file path.
+    path = Path(filepath)
 
-# Read and split file lines.
-lines = path.read_text(encoding='utf-8').splitlines()
-reader = csv.reader(lines)
+    # Read and split file lines.
+    lines = path.read_text(encoding='utf-8').splitlines()
+    reader = csv.reader(lines)
+    return reader
+
 
 # Analyze headers.
 header_row = next(reader)
