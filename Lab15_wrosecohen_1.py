@@ -25,12 +25,12 @@ def read_csv(filepath):
     reader = csv.reader(lines)
     return reader
 
-
-# Analyze headers.
-header_row = next(reader)
-print("Column indexes:")
-for index, column_header in enumerate(header_row):
-    print(index, column_header)
+def print_column_indexes(header_row,):
+    """Prints the index and name of each column in the header row."""
+    # Analyze headers.
+    print("Column indexes:")
+    for index, column_header in enumerate(header_row):
+        print(index, column_header)
 
 # Extract date and unemployment rate data
 dates, rates = [], []
