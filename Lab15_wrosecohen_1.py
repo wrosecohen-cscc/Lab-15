@@ -45,3 +45,13 @@ for row in reader:
 plt.style.use('seaborn-v0_8')
 fig, ax = plt.subplots()
 ax.plot(dates, rates, color='blue')
+
+#
+ax.set_title("US Unemployment Rate Over Time", fontsize=20)
+ax.set_xlabel("Date", fontsize=14)
+ax.set_ylabel("Unemployment Rate (%)", fontsize=14)
+fig.autofmt_xdate()
+ax.tick_params(labelsize=12)
+
+plt.tight_layout()
+plt.show()
