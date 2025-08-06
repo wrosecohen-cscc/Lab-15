@@ -22,8 +22,21 @@ path = Path('data/OHRU.csv')
 lines = path.read_text(encoding='utf-8').splitlines()
 reader = csv.reader(lines)
 
-# 
+#
 header_row = next(reader)
 print("Column indexes:")
 for index, column_header in enumerate(header_row):
     print(index, column_header)
+
+#
+dates, rates = [], []
+
+for row in reader:
+    try:
+        current_date = datetime.strptime(row[0], '%Y-%m-%d')
+        rate = float(row[1])
+    except ValueError:
+        print(f"Missing or invalid data for {row}")
+    else:
+        dates.append(current_date)
+        rates.append(rate)
