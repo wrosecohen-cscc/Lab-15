@@ -17,3 +17,7 @@ import matplotlib.pyplot as plt
 
 #
 path = Path('data/OHRU.csv')
+
+#
+lines = path.read_text(encoding='utf-8').splitlines()
+reader = csv.reader(lines)
