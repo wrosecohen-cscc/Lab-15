@@ -9,3 +9,10 @@ the y-axis shows the unemployment rate as a percentage.
 
 August 6, 2025
 """
+
+from pathlib import Path
+import csv
+from datetime import datetime
+import matplotlib.pyplot as plt
+
+a
