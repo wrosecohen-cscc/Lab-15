@@ -40,3 +40,8 @@ for row in reader:
     else:
         dates.append(current_date)
         rates.append(rate)
+
+#
+plt.style.use('seaborn-v0_8')
+fig, ax = plt.subplots()
+ax.plot(dates, rates, color='blue')
