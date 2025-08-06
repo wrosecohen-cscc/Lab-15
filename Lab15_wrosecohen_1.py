@@ -62,8 +62,12 @@ def plot_unemployment(dates, rates):
     plt.show()
 
 def main():
+    """Main function to read CSV data, extract unemployment rates, and plot them."""
     reader = read_csv('data/OHRU.csv')
     header_row = next(reader)
     print_column_indexes(header_row)
     dates, rates = extract_unemployment_data(reader)
     plot_unemployment(dates, rates)
+
+if __name__ == "__main__":
+    main()
